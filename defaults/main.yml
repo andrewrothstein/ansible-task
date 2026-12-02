@@ -1,6 +1,6 @@
 ---
 # defaults file for task
-task_ver: 3.54.0
+task_ver: 3.55.0
 
 task_arch_map:
   aarch64: arm64
@@ -634,3 +634,15 @@ task_checksums:
     linux_amd64: sha256:680859dbb4d881a9c72d4d9a8f510825450849af8567deacd7302c01124416fb
     # https://github.com/go-task/task/releases/download/v3.54.0/task_linux_arm64.tar.gz
     linux_arm64: sha256:d7189d439d4a6058e39e1b2acd7c8b27acd4856691b408f23b242e4294e1df5b
+  # https://github.com/go-task/task/releases/download/v3.55.0/task_checksums.txt
+  '3.55.0':
+    # https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_amd64.tar.gz
+    darwin_amd64: sha256:c52b69cddb55a495197a70926ec39c115fbeda60c018fafa50f14f931bab7088
+    # https://github.com/go-task/task/releases/download/v3.55.0/task_darwin_arm64.tar.gz
+    darwin_arm64: sha256:d6629cdfda5a490e4290e8cba9641c12fe50c7a821689462fc76a1b83ade4c82
+    # https://github.com/go-task/task/releases/download/v3.55.0/task_linux_386.tar.gz
+    linux_386: sha256:c1f6ce6ded280e00a99930450b3bcbf891db91bd3b1f6d079ab65b312fbe0bad
+    # https://github.com/go-task/task/releases/download/v3.55.0/task_linux_amd64.tar.gz
+    linux_amd64: sha256:82ed42072d958476ee5da1619366bcc6bff06cc567eb1403e83be3b03a21dd03
+    # https://github.com/go-task/task/releases/download/v3.55.0/task_linux_arm64.tar.gz
+    linux_arm64: sha256:6dadcfe592c04b1ac4cbb3175cf4388a61e01359ce699164a2ddf441a50d36db

@@ -1,6 +1,7 @@
 #!/usr/bin/env sh
 set -e
-DIR=~/Downloads
+DIR=$(mktemp -d)
+trap 'rm -rf "$DIR"' EXIT
 MIRROR=https://github.com/go-task/task/releases/download
 
 dl() {
@@ -14,8 +15,15 @@ dl() {
     # https://github.com/go-task/task/releases/download/v3.18.0/task_darwin_amd64.tar.gz
     local file="${app}_${platform}.${archive_type}"
     local url="$MIRROR/v$ver/$file"
-    printf "    # %s\n" $url
-    printf "    %s: sha256:%s\n" $platform $(grep $file $lchecksums | awk '{print $1}')
+    local sum
+    sum=$(awk -v f="$file" '$2 == f {print $1}' "$lchecksums")
+    if ! printf '%s' "$sum" | grep -Eq '^[0-9a-f]{64}$'
+    then
+        echo "bad or missing checksum for $url: '$sum'" >&2
+        exit 1
+    fi
+    printf "    # %s\n" "$url"
+    printf "    %s: sha256:%s\n" "$platform" "$sum"
 }
 
 dl_ver() {
@@ -24,10 +32,7 @@ dl_ver() {
     # https://github.com/go-task/task/releases/download/v3.18.0/task_checksums.txt
     local url="$MIRROR/v$ver/task_checksums.txt"
     local lchecksums="$DIR/${app}_${ver}_checksums.txt"
-    if [ ! -e $lchecksums ];
-    then
-        curl -sSLf -o $lchecksums $url
-    fi
+    curl -fsSL --proto '=https' --tlsv1.2 -o "$lchecksums" "$url"
 
     printf "  # %s\n" $url
     printf "  '%s':\n" $ver
@@ -39,4 +44,4 @@ dl_ver() {
     dl $app $ver $lchecksums linux arm64
 }
 
-dl_ver task ${1:-3.54.0}
+dl_ver task ${1:-3.55.0}
